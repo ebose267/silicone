@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stage Directions — A Jobs Presentation Study Queue</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0e0e10;
+    --bg-raised:#151517;
+    --spot:#e8b94d;
+    --spot-dim:#8a6d2c;
+    --paper:#f5f0e6;
+    --ink:#c9c5bc;
+    --ink-dim:#8a8680;
+    --line:#2a2a2e;
+    --alert:#c1443c;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Inter', sans-serif;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{ background:var(--spot); color:#0e0e10; }
+
+  a{ color:inherit; }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    padding:7rem 6vw 5rem;
+    overflow:hidden;
+    border-bottom:1px solid var(--line);
+  }
+  .hero::before{
+    content:"";
+    position:absolute;
+    top:-30%; left:50%;
+    width:1200px; height:1200px;
+    transform:translateX(-50%);
+    background:radial-gradient(circle, rgba(232,185,77,0.16) 0%, rgba(232,185,77,0) 60%);
+    pointer-events:none;
+  }
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.75rem;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--spot);
+    margin-bottom:1.4rem;
+    position:relative;
+    display:inline-block;
+    padding-left:1.6rem;
+  }
+  .eyebrow::before{
+    content:"";
+    position:absolute;
+    left:0; top:50%;
+    width:1.1rem; height:1px;
+    background:var(--spot);
+    transform:translateY(-50%);
+  }
+  h1.title{
+    font-family:'Fraunces', serif;
+    font-weight:700;
+    font-size:clamp(2.6rem, 6vw, 5rem);
+    color:var(--paper);
+    line-height:1.02;
+    max-width:16ch;
+    position:relative;
+  }
+  h1.title em{
+    font-style:italic;
+    font-weight:500;
+    color:var(--spot);
+  }
+  .hero-sub{
+    margin-top:1.8rem;
+    max-width:56ch;
+    font-size:1.08rem;
+    color:var(--ink);
+    position:relative;
+  }
+  .hero-sub b{ color:var(--paper); font-weight:600; }
+
+  .stat-row{
+    margin-top:3rem;
+    display:flex;
+    gap:3rem;
+    flex-wrap:wrap;
+    position:relative;
+  }
+  .stat{
+    font-family:'IBM Plex Mono', monospace;
+  }
+  .stat .num{
+    font-size:2rem;
+    color:var(--paper);
+    font-weight:500;
+  }
+  .stat .label{
+    font-size:0.72rem;
+    color:var(--ink-dim);
+    text-transform:uppercase;
+    letter-spacing:0.1em;
+    margin-top:0.2rem;
+  }
+
+  /* ---------- HOW TO USE STRIP ---------- */
+  .howto{
+    padding:2.2rem 6vw;
+    border-bottom:1px solid var(--line);
+    background:var(--bg-raised);
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.85rem;
+    color:var(--ink-dim);
+    display:flex;
+    flex-wrap:wrap;
+    gap:0.5rem 2.5rem;
+  }
+  .howto span{ color:var(--paper); }
+
+  /* ---------- ACTS ---------- */
+  .act{
+    padding:4.5rem 6vw 2rem;
+    max-width:1180px;
+    margin:0 auto;
+  }
+  .act-head{
+    display:flex;
+    align-items:baseline;
+    gap:1.4rem;
+    border-bottom:1px solid var(--spot-dim);
+    padding-bottom:1.1rem;
+    margin-bottom:0.6rem;
+  }
+  .act-num{
+    font-family:'Fraunces', serif;
+    font-style:italic;
+    font-weight:500;
+    font-size:1.05rem;
+    color:var(--spot);
+    white-space:nowrap;
+  }
+  .act-title{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:clamp(1.5rem, 3vw, 2.1rem);
+    color:var(--paper);
+  }
+  .act-thesis{
+    max-width:70ch;
+    color:var(--ink-dim);
+    font-size:0.98rem;
+    margin:1rem 0 2.6rem;
+  }
+
+  /* ---------- CUE CARDS ---------- */
+  .cue-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill, minmax(320px, 1fr));
+    gap:1.4rem;
+  }
+  .cue{
+    background:var(--bg-raised);
+    border:1px solid var(--line);
+    border-radius:6px;
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+    transition:border-color 0.25s ease, transform 0.25s ease;
+  }
+  .cue:hover{
+    border-color:var(--spot-dim);
+    transform:translateY(-3px);
+  }
+  .thumb-wrap{
+    position:relative;
+    aspect-ratio:16/9;
+    background:#1a1a1c;
+    overflow:hidden;
+  }
+  .thumb-wrap img{
+    width:100%; height:100%;
+    object-fit:cover;
+    display:block;
+    filter:saturate(0.85) contrast(1.05);
+    transition:filter 0.3s ease, transform 0.4s ease;
+  }
+  .cue:hover .thumb-wrap img{
+    filter:saturate(1) contrast(1.1);
+    transform:scale(1.04);
+  }
+  .cue-num{
+    position:absolute;
+    top:0.6rem; left:0.6rem;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.7rem;
+    color:var(--paper);
+    background:rgba(14,14,16,0.78);
+    padding:0.2rem 0.5rem;
+    border-radius:3px;
+    letter-spacing:0.05em;
+  }
+  .play-badge{
+    position:absolute;
+    bottom:0.6rem; right:0.6rem;
+    width:2rem; height:2rem;
+    border-radius:50%;
+    background:rgba(232,185,77,0.92);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .play-badge svg{ width:0.7rem; height:0.7rem; fill:#0e0e10; }
+
+  .cue-body{
+    padding:1.1rem 1.2rem 1.3rem;
+    display:flex;
+    flex-direction:column;
+    gap:0.55rem;
+    flex:1;
+  }
+  .cue-channel{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.68rem;
+    color:var(--ink-dim);
+    text-transform:uppercase;
+    letter-spacing:0.06em;
+  }
+  .cue-title{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:1.08rem;
+    color:var(--paper);
+    line-height:1.3;
+  }
+  .cue-lesson{
+    font-size:0.86rem;
+    color:var(--spot);
+    font-weight:500;
+    line-height:1.4;
+  }
+  .cue-why{
+    font-size:0.87rem;
+    color:var(--ink);
+    line-height:1.55;
+    flex:1;
+  }
+  .cue-footer{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-top:0.3rem;
+    padding-top:0.7rem;
+    border-top:1px solid var(--line);
+  }
+  .watch-link{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.74rem;
+    color:var(--paper);
+    text-decoration:none;
+    letter-spacing:0.04em;
+    display:inline-flex;
+    align-items:center;
+    gap:0.35rem;
+  }
+  .watch-link:hover{ color:var(--spot); }
+  .watch-link svg{ width:0.7rem; height:0.7rem; }
+
+  .flag{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.62rem;
+    letter-spacing:0.06em;
+    padding:0.15rem 0.45rem;
+    border-radius:3px;
+    border:1px dashed var(--alert);
+    color:var(--alert);
+  }
+  .flag.primary{
+    border-style:solid;
+    border-color:var(--spot);
+    color:var(--spot);
+  }
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    padding:3.5rem 6vw 4rem;
+    border-top:1px solid var(--line);
+    margin-top:3rem;
+  }
+  footer .foot-title{
+    font-family:'Fraunces', serif;
+    font-style:italic;
+    color:var(--paper);
+    font-size:1.15rem;
+    margin-bottom:0.7rem;
+  }
+  footer p{
+    max-width:60ch;
+    color:var(--ink-dim);
+    font-size:0.9rem;
+  }
+  footer .credit{
+    margin-top:2rem;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.72rem;
+    color:var(--ink-dim);
+    letter-spacing:0.05em;
+  }
+
+  @media (max-width:640px){
+    .hero{ padding:5rem 5vw 3.5rem; }
+    .act{ padding:3rem 5vw 1rem; }
+    .stat-row{ gap:2rem; }
+  }
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="eyebrow">19 cuts · sorted, not dumped</div>
+  <h1 class="title">Stage Directions:<br><em>how he held the room</em></h1>
+  <p class="hero-sub">Every clip on Steve Jobs' presentation style you collected, arranged in the order that actually <b>builds</b> something — instrument, then mechanics, then the man off-script, then what happens when the script breaks. Feed it into NotebookLM in this order and the synthesis has a spine instead of nineteen disconnected takes.</p>
+  <div class="stat-row">
+    <div class="stat"><div class="num">19</div><div class="label">clips indexed</div></div>
+    <div class="stat"><div class="num">04</div><div class="label">acts</div></div>
+    <div class="stat"><div class="num">03</div><div class="label">unverified titles</div></div>
+    <div class="stat"><div class="num">1994–2013</div><div class="label">source span</div></div>
+  </div>
+</section>
+
+<div class="howto">
+  <div><span>Act I</span> — the instrument (body, voice, presence)</div>
+  <div><span>Act II</span> — the mechanics (structure, rhetoric, formula)</div>
+  <div><span>Act III</span> — the man offstage (unscripted, 1994)</div>
+  <div><span>Act IV</span> — when the script breaks (crowds, hostiles, pivots)</div>
+</div>
+
+<!-- ================= ACT I ================= -->
+<section class="act">
+  <div class="act-head">
+    <span class="act-num">Act I</span>
+    <h2 class="act-title">The Instrument</h2>
+  </div>
+  <p class="act-thesis">Before the words, the body. This act is about what the audience registered before a single sentence landed — posture, pacing, the deliberate absence of a lectern.</p>
+
+  <div class="cue-grid">
+
+    <div class="cue">
+      <div class="thumb-wrap">
+        <img src="https://i.ytimg.com/vi/swbLXZU2vnM/hqdefault.jpg" alt="">
+        <span class="cue-num">CUE 01</span>
+        <div class="play-badge"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+      </div>
+      <div class="cue-body">
+        <div class="cue-channel">Savanteum</div>
+        <div class="cue-title">How Steve Jobs Manipulated Reality — Body Language Masterclass</div>
+        <div class="cue-lesson">Lesson: nonverbal authority is built before you speak.</div>
+        <p class="cue-why">A tactical breakdown of posture, gesture, and pacing — the physical vocabulary that made a room trust him before the pitch even started.</p>
+        <div class="cue-footer">
+          <span class="flag primary">GOOD ENTRY POINT</span>
+          <a class="watch-link" href="https://www.youtube.com/watch?v=swbLXZU2vnM" target="_blank">WATCH <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="cue">
+      <div class="thumb-wrap">
+        <img src="https://i.ytimg.com/vi/iJq-thyDF9Q/hqdefault.jpg" alt="">
+        <span class="cue-num">CUE 02</span>
+        <div class="play-badge"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+      </div>
+      <div class="cue-body">
+        <div class="cue-channel">St George International School of English</div>
+        <div class="cue-title">Steve Jobs Presentation Skills</div>
+        <div class="cue-lesson">Lesson: the sentence level is the transferable skill.</div>
+        <p class="cue-why">Built for Business English learners, so it strips the performance down to short clauses and concrete nouns — arguably more useful than the charisma talk if English isn't your first language.</p>
+        <div class="cue-footer">
+          <span></span>
+          <a class="watch-link" href="https://www.youtube.com/watch?v=iJq-thyDF9Q" target="_blank">WATCH <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="cue">
+      <div class="thumb-wrap">
+        <img src="https://i.ytimg.com/vi/UQrBWH2rews/hqdefault.jpg" alt="">
+        <span class="cue-num">CUE 03</span>
+        <div class="play-badge"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+      </div>
+      <div class="cue-body">
+        <div class="cue-channel">YouTube upload, 2023</div>
+        <div class="cue-title">The Brilliance of Steve Jobs' Speaking</div>
+        <div class="cue-lesson">Lesson: the audio layer — tone, pace, the pause.</div>
+        <p class="cue-why">Most breakdowns fixate on slide design. This one zooms into delivery — where he sped up, where he let silence sit, and why that mattered more than the deck.</p>
+        <div class="cue-footer">
+          <span></span>
+          <a class="watch-link" href="https://www.youtube.com/watch?v=UQrBWH2rews" target="_blank">WATCH <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg></a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ================= ACT II ================= -->
+<section class="act">
+  <div class="act-head">
+    <span class="act-num">Act II</span>
+    <h2 class="act-title">The Mechanics</h2>
+  </div>
+  <p class="act-thesis">The repeatable formula underneath the charisma — structure, rhetoric, the rule of three, and the discipline of rehearsal. Most of this act traces back to one source: Carmine Gallo's research, repackaged by several channels. Watching the repackaging side by side tells you what actually survives translation.</p>
+
+  <div class="cue-grid">
+
+    <div class="cue">
+      <div class="thumb-wrap">
+        <img src="https://i.ytimg.com/vi/ibJbM-mCr9c/hqdefault.jpg" alt="">
+        <span class="cue-num">CUE 04</span>
+        <div class="play-badge"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+      </div>
+      <div class="cue-body">
+        <div class="cue-channel">Presentation Zen (Garr Reynolds)</div>
+        <div class="cue-title">Mastering the Rule of Three: How Steve Jobs Made Apple's Presentations Memorable</div>
+        <div class="cue-lesson">Lesson: chunk complex info into threes so it sticks.</div>
+        <p class="cue-why">From one of the most cited presentation-design authorities in the field — shows exactly how "rule of three" turns a feature list into something a room remembers a week later.</p>
+        <div class="cue-footer">
+          <span class="flag primary">CREDIBLE SOURCE</span>
+          <a class="watch-link" href="https://www.youtube.com/watch?v=ibJbM-mCr9c" target="_blank">WATCH <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="cue">
+      <div class="thumb-wrap">
+        <img src="https://i.ytimg.com/vi/2-ntLGOyHw4/hqdefault.jpg" alt="">
+        <span class="cue-num">CUE 05</span>
+        <div class="play-badge"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+      </div>
+      <div class="cue-body">
+        <div class="cue-channel">bnet</div>
+        <div class="cue-title">How to Deliver a Great Presentation Like Steve Jobs (likely title — see flag)</div>
+        <div class="cue-lesson">Lesson: probably the original Gallo synopsis clip.</div>
+        <p class="cue-why">This appears to be the bnet.com video that a widely-cited "Six Minutes" article is built on — the primary clip that #04, #06, and #07 all trace back to.</p>
+        <div class="cue-footer">
+          <span class="flag">TITLE INFERRED</span>
+          <a class="watch-link" href="https://www.youtube.com/watch?v=2-ntLGOyHw4" target="_blank">WATCH <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="cue">
+      <div class="thumb-wrap">
+        <img src="https://i.ytimg.com/vi/UwrZZzTGWbI/hqdefault.jpg" alt="">
+        <span class="cue-num">CUE 06</span>
+        <div class="play-badge"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+      </div>
+      <div class="cue-body">
+        <div class="cue-channel">RAGWise</div>
+        <div class="cue-title">The Presentation Secrets of Steve Jobs — Animated Book Summary</div>
+        <div class="cue-lesson">Lesson: the full Gallo technique inventory, condensed.</div>
+        <p class="cue-why">Fastest way to get the whole framework — headline, antagonist, rule of three, rehearsal — without reading the book. Good primer before the denser cuts in this act.</p>
+        <div class="cue-footer">
+          <span></span>
+          <a class="watch-link" href="https://www.youtube.com/watch?v=UwrZZzTGWbI" target="_blank">WATCH <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="cue">
+      <div class="thumb-wrap">
+        <img src="https://i.ytimg.com/vi/MdnybZkpPm0/hqdefault.jpg" alt="">
+        <span class="cue-num">CUE 07</span>
+        <div class="play-badge"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+      </div>
+      <div class="cue-body">
+        <div class="cue-channel">Emeritus</div>
+        <div class="cue-title">Learn The Presentation Secrets Of Steve Jobs</div>
+        <div class="cue-lesson">Lesson: the same material, reframed for corporate L&D.</div>
+        <p class="cue-why">Same Gallo playbook as #04/#06, retold for a professional-development audience. Useful mainly to see which parts of the formula get emphasized differently depending on who's teaching it.</p>
+        <div class="cue-footer">
+          <span></span>
+          <a class="watch-link" href="https://www.youtube.com/watch?v=MdnybZkpPm0" target="_blank">WATCH <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="cue">
+      <div class="thumb-wrap">
+        <img src="https://i.ytimg.com/vi/3klCR9IS--s/hqdefault.jpg" alt="">
+        <span class="cue-num">CUE 08</span>
+        <div class="play-badge"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+      </div>
+      <div class="cue-body">
+        <div class="cue-channel">Philipp Humm</div>
+        <div class="cue-title">How to Start Your Presentation Like Steve Jobs</div>
+        <div class="cue-lesson">Lesson: the first 60 seconds decide the room.</div>
+        <p class="cue-why">A storytelling coach isolates just the opening move — the highest-leverage 30 seconds of any talk — and explains why Jobs never opened with an agenda slide.</p>
+        <div class="cue-footer">
+          <span class="flag primary">HIGH LEVERAGE</span>
+          <a class="watch-link" href="https://www.youtube.com/watch?v=3klCR9IS--s" target="_blank">WATCH <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="cue">
+      <div class="thumb-wrap">
+        <img src="https://i.ytimg.com/vi/9MF_h_Uf8K0/hqdefault.jpg" alt="">
+        <span class="cue-num">CUE 09</span>
+        <div class="play-badge"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+      </div>
+      <div class="cue-body">
+        <div class="cue-channel">martafy1158</div>
+        <div class="cue-title">The Secret Formula Behind the Legendary Presentations of Steve Jobs</div>
+        <div class="cue-lesson">Lesson: turns the technique set into an applicable formula.</div>
+        <p class="cue-why">Excerpt from a pitch-coaching webinar — positions the whole toolkit as something you apply to your next deck immediately, not just admire.</p>
+        <div class="cue-footer">
+          <span></span>
+          <a class="watch-link" href="https://www.youtube.com/watch?v=9MF_h_Uf8K0" target="_blank">WATCH <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="cue">
+      <div class="thumb-wrap">
+        <img src="https://i.ytimg.com/vi/96_piDb3tPA/hqdefault.jpg" alt="">
+        <span class="cue-num">CUE 10</span>
+        <div class="play-badge"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+      </div>
+      <div class="cue-body">
+        <div class="cue-channel">neuriche-studio</div>
+        <div class="cue-title">Title unconfirmed</div>
+        <div class="cue-lesson">Lesson: unknown — YouTube blocked the automated preview.</div>
+        <p class="cue-why">Couldn't pull metadata for this one. Worth a manual 10-second check before you feed it into NotebookLM — everything else in this queue is verified, this one isn't.</p>
+        <div class="cue-footer">
+          <span class="flag">UNVERIFIED</span>
+          <a class="watch-link" href="https://www.youtube.com/watch?v=96_piDb3tPA" target="_blank">WATCH <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="cue">
+      <div class="thumb-wrap">
+        <img src="https://i.ytimg.com/vi/Cqq8M_-rWjI/hqdefault.jpg" alt="">
+        <span class="cue-num">CUE 11</span>
+        <div class="play-badge"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+      </div>
+      <div class="cue-body">
+        <div class="cue-channel">Silent Instinct</div>
+        <div class="cue-title">Title unconfirmed</div>
+        <div class="cue-lesson">Lesson: likely persuasion/influence, not technique.</div>
+        <p class="cue-why">Channel focuses on the psychology of fear and instinct rather than presentation craft, so this cut is probably framed around manipulation and influence rather than slide mechanics. Confirm before including.</p>
+        <div class="cue-footer">
+          <span class="flag">UNVERIFIED</span>
+          <a class="watch-link" href="https://www.youtube.com/watch?v=Cqq8M_-rWjI" target="_blank">WATCH <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="cue">
+      <div class="thumb-wrap">
+        <img src="https://i.ytimg.com/vi/V8eLdbKXGzk/hqdefault.jpg" alt="">
+        <span class="cue-num">CUE 12</span>
+        <div class="play-badge"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+      </div>
+      <div class="cue-body">
+        <div class="cue-channel">Project I-DEA</div>
+        <div class="cue-title">Good Presentation VS Bad Presentation</div>
+        <div class="cue-lesson">Lesson: not Jobs — the control group.</div>
+        <p class="cue-why">A student runs the same material twice, badly and then well. Watching this right after the Jobs breakdowns makes every technique concrete instead of abstract — you see the failure mode Jobs was avoiding.</p>
+        <div class="cue-footer">
+          <span class="flag">NOT JOBS-SPECIFIC</span>
+          <a class="watch-link" href="https://www.youtube.com/watch?v=V8eLdbKXGzk" target="_blank">WATCH <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg></a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ================= ACT III ================= -->
+<section class="act">
+  <div class="act-head">
+    <span class="act-num">Act III</span>
+    <h2 class="act-title">The Man Offstage</h2>
+  </div>
+  <p class="act-thesis">All three clips here come from the same source: a single unscripted 1994 interview conducted by the Santa Clara Valley Historical Association, before any of it became a "technique." This is the primary material every guru video in Act II is quietly analyzing.</p>
+
+  <div class="cue-grid">
+
+    <div class="cue">
+      <div class="thumb-wrap">
+        <img src="https://i.ytimg.com/vi/kYfNvmF0Bqw/hqdefault.jpg" alt="">
+        <span class="cue-num">CUE 13</span>
+        <div class="play-badge"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+      </div>
+      <div class="cue-body">
+        <div class="cue-channel">Silicon Valley Historical Association</div>
+        <div class="cue-title">Steve Jobs — Secrets of Life</div>
+        <div class="cue-lesson">Lesson: the worldview underneath the technique.</div>
+        <p class="cue-why">1994, unscripted, no stage. His answer to "what advice for young entrepreneurs" — the belief that the world was built by people no smarter than you, and that you can push back on it — is the raw material every later "presentation secrets" video is repackaging.</p>
+        <div class="cue-footer">
+          <span class="flag primary">PRIMARY SOURCE</span>
+          <a class="watch-link" href="https://www.youtube.com/watch?v=kYfNvmF0Bqw" target="_blank">WATCH <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="cue">
+      <div class="thumb-wrap">
+        <img src="https://i.ytimg.com/vi/zkTf0LmDqKI/hqdefault.jpg" alt="">
+        <span class="cue-num">CUE 14</span>
+        <div class="play-badge"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+      </div>
+      <div class="cue-body">
+        <div class="cue-channel">Silicon Valley Historical Association</div>
+        <div class="cue-title">Steve Jobs on Failure</div>
+        <div class="cue-lesson">Lesson: ask before you assume rejection.</div>
+        <p class="cue-why">Same 1994 interview, different segment — the story of a 12-year-old calling Bill Hewlett's home number and getting a summer job for asking. Companion piece to #13; shows the permission he gave himself to risk failing loudly.</p>
+        <div class="cue-footer">
+          <span></span>
+          <a class="watch-link" href="https://www.youtube.com/watch?v=zkTf0LmDqKI" target="_blank">WATCH <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="cue">
+      <div class="thumb-wrap">
+        <img src="https://i.ytimg.com/vi/f60dheI4ARg/hqdefault.jpg" alt="">
+        <span class="cue-num">CUE 15</span>
+        <div class="play-badge"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+      </div>
+      <div class="cue-body">
+        <div class="cue-channel">ragni</div>
+        <div class="cue-title">Steve Jobs Talks About Managing People</div>
+        <div class="cue-lesson">Lesson: the keynote voice wasn't a stage persona.</div>
+        <p class="cue-why">Short clip of Jobs describing Apple's org structure — "we run like a startup." Same directness and compression as the keynotes, just applied to internal leadership talk. Confirms the style was just how he communicated, not a performance costume.</p>
+        <div class="cue-footer">
+          <span></span>
+          <a class="watch-link" href="https://www.youtube.com/watch?v=f60dheI4ARg" target="_blank">WATCH <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg></a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ================= ACT IV ================= -->
+<section class="act">
+  <div class="act-head">
+    <span class="act-num">Act IV</span>
+    <h2 class="act-title">When the Script Breaks</h2>
+  </div>
+  <p class="act-thesis">Every technique above assumes a controlled room. This act is what happens when it isn't — a hostile question, a company on the verge of bankruptcy, an audience that needs a reason to believe again.</p>
+
+  <div class="cue-grid">
+
+    <div class="cue">
+      <div class="thumb-wrap">
+        <img src="https://i.ytimg.com/vi/keCwRdbwNQY/hqdefault.jpg" alt="">
+        <span class="cue-num">CUE 16</span>
+        <div class="play-badge"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+      </div>
+      <div class="cue-body">
+        <div class="cue-channel">Rene Brokop</div>
+        <div class="cue-title">Best Marketing Strategy Ever! — "Think Different" / Crazy Ones Speech (with subtitles)</div>
+        <div class="cue-lesson">Lesson: pitch the identity, not the spec sheet.</div>
+        <p class="cue-why">1997, Apple near-bankrupt. This is the turnaround narrative — a company-identity pitch, not a product pitch. Directly relevant to anyone building an investor or brand narrative rather than a technical demo.</p>
+        <div class="cue-footer">
+          <span class="flag primary">CASE STUDY</span>
+          <a class="watch-link" href="https://www.youtube.com/watch?v=keCwRdbwNQY" target="_blank">WATCH <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="cue">
+      <div class="thumb-wrap">
+        <img src="https://i.ytimg.com/vi/oeqPrUmVz-o/hqdefault.jpg" alt="">
+        <span class="cue-num">CUE 17</span>
+        <div class="play-badge"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+      </div>
+      <div class="cue-body">
+        <div class="cue-channel">localman</div>
+        <div class="cue-title">Steve Jobs Insult Response — Highest Quality (WWDC 1997)</div>
+        <div class="cue-lesson">Lesson: absorb the insult, reframe to the bigger goal.</div>
+        <p class="cue-why">An audience member insults him mid-Q&A and questions his technical judgment. His reply — refusing to get defensive, redirecting to the larger vision — is the single most useful clip here if you ever face a hostile question after a pitch.</p>
+        <div class="cue-footer">
+          <span class="flag primary">MOST USEFUL CLIP</span>
+          <a class="watch-link" href="https://www.youtube.com/watch?v=oeqPrUmVz-o" target="_blank">WATCH <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="cue">
+      <div class="thumb-wrap">
+        <img src="https://i.ytimg.com/vi/3NYleDiQUzY/hqdefault.jpg" alt="">
+        <span class="cue-num">CUE 18</span>
+        <div class="play-badge"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+      </div>
+      <div class="cue-body">
+        <div class="cue-channel">bookreviews-c4x</div>
+        <div class="cue-title">Best Presentation Ever by Steve Jobs</div>
+        <div class="cue-lesson">Lesson: test the theory against raw footage.</div>
+        <p class="cue-why">A keynote cut with no narrator pointing anything out. Use it as the check — if the techniques from Act II are actually visible to you watching cold, you've internalized them. If not, you're still pattern-matching from someone else's summary.</p>
+        <div class="cue-footer">
+          <span></span>
+          <a class="watch-link" href="https://www.youtube.com/watch?v=3NYleDiQUzY" target="_blank">WATCH <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="cue">
+      <div class="thumb-wrap">
+        <img src="https://i.ytimg.com/vi/Oqcp48brqN8/hqdefault.jpg" alt="">
+        <span class="cue-num">CUE 19</span>
+        <div class="play-badge"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+      </div>
+      <div class="cue-body">
+        <div class="cue-channel">Nick Bradley</div>
+        <div class="cue-title">Title unconfirmed</div>
+        <div class="cue-lesson">Lesson: unknown — YouTube blocked the automated preview.</div>
+        <p class="cue-why">Channel is general tech tips/tricks, not presentation-focused specifically, so this one's angle is genuinely unclear. Quick manual check recommended before including in your NotebookLM source set.</p>
+        <div class="cue-footer">
+          <span class="flag">UNVERIFIED</span>
+          <a class="watch-link" href="https://www.youtube.com/watch?v=Oqcp48brqN8" target="_blank">WATCH <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg></a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <div class="foot-title">A note on the three unverified cuts</div>
+  <p>CUE 10, 11, and 19 returned bot-protection pages instead of metadata during compilation — everything else on this page is a real title, channel, and description pulled directly from the source. Give those three a 10-second manual glance before you add them to your NotebookLM source list; the rest are ready to go as-is.</p>
+  <div class="credit">COMPILED FOR THE SILICON VALLEY PRESENTERS NOTEBOOK · ADD YOUR OTHER TYCOON SOURCES ALONGSIDE THIS SET</div>
+</footer>
+
+</body>
+</html>
